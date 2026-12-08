@@ -1,0 +1,75 @@
+{
+  "name": "tasklens",
+  "displayName": "TaskLens",
+  "description": "Finds and organizes TODO, FIXME, BUG and HACK comments in a workspace.",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kotsrr/TaskLens.git"
+  },
+  "publisher": "ruslan-kotsoev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tasklens.scan",
+        "title": "TaskLens: Scan Workspace"
+      },
+      {
+        "command": "tasklens.export",
+        "title": "TaskLens: Export Markdown Report"
+      },
+      {
+        "command": "tasklens.refresh",
+        "title": "TaskLens: Refresh Tasks"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "taskLens.tasks",
+          "name": "TaskLens Tasks"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "tasklens.scan",
+          "when": "view == taskLens.tasks",
+          "group": "navigation"
+        },
+        {
+          "command": "tasklens.refresh",
+          "when": "view == taskLens.tasks",
+          "group": "navigation"
+        },
+        {
+          "command": "tasklens.export",
+          "when": "view == taskLens.tasks",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.3.3"
+  }
+}
